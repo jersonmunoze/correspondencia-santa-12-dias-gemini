@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0d1813;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(10, 18, 14, 0.62) 0%,
+      rgba(16, 12, 10, 0.52) 50%,
+      rgba(10, 16, 13, 0.72) 100%
+    ),
+    url("/images/cabana-navidena.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+/* Borde clásico de correo aéreo navideño */
+.airmail-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #b91c1c 0px,
+    #b91c1c 12px,
+    #fffaf0 12px,
+    #fffaf0 22px,
+    #15803d 22px,
+    #15803d 34px,
+    #fffaf0 34px,
+    #fffaf0 44px
+  );
+}
+
+/* Animación suave de copos de nieve */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(24px, 105vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -10vh;
+  pointer-events: none;
+  user-select: none;
+  color: rgba(255, 250, 240, 0.75);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  z-index: 0;
+}
+
+/* Brillo de luces navideñas */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.holiday-light {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 2.6s ease-in-out infinite;
+}
+
+@keyframes sleighFly {
+  0% {
+    transform: translate3d(-260px, 8px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  22% {
+    transform: translate3d(38vw, -8px, 0) rotate(2deg);
+  }
+  42% {
+    transform: translate3d(calc(100vw + 40px), 4px, 0) rotate(-2deg);
+    opacity: 1;
+  }
+  45%,
+  100% {
+    transform: translate3d(calc(100vw + 60px), 4px, 0);
+    opacity: 0;
+  }
+}
+
+.sleigh-fly {
+  opacity: 0;
+  transform: translate3d(-280px, 8px, 0);
+  will-change: transform, opacity;
+  animation: sleighFly 16s ease-in-out 1.5s infinite both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .holiday-light,
+  .float-slow,
+  .sleigh-fly {
+    animation: none !important;
+  }
+  .sleigh-fly {
+    opacity: 0 !important;
+  }
+}
